@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  --bg-cream: #fffaf7;
+  --bg-blush: #fff1f6;
+  --bg-lavender: #f4edff;
+  --text-primary: #4a2839;
+  --text-secondary: #7e576b;
+  --pink-soft: #ffd6e6;
+  --pink-glow: #ff8fb8;
+  --lavender-soft: #e6d6ff;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
+  --font-handwriting: var(--font-handwriting), cursive;
+}
+
+html,
+body {
+  background: radial-gradient(circle at 15% 15%, #fff0f6 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, #f3eaff 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, #fff7eb 0%, transparent 50%),
+    #fff9fb;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-handwriting {
+  font-family: var(--font-handwriting);
+}
+
+/* Soft paper grain texture for the birthday letter & scrapbook */
+.paper-texture {
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(rgba(218, 165, 185, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(190, 165, 225, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+.lined-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(244, 182, 206, 0.28) 36px
+  );
+}
+
+/* Custom soft scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff5f8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f5bfd4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #eb9ab9;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
