@@ -78,13 +78,17 @@ export function VideoSurprise() {
     };
   }, []);
 
-  // Auto-advance scenes smoothly in storyboard preview mode
+  // Auto-advance scenes smoothly in storyboard preview mode, pausing after the last scene
   useEffect(() => {
     if (!isPlaying || hasRealVideo || scenes.length <= 1) return;
 
     const durationMs = (activeScene?.previewDurationSeconds ?? 4) * 1000;
     const timer = window.setTimeout(() => {
-      setActiveSceneIndex((prev) => (prev + 1) % scenes.length);
+      if (activeSceneIndex < scenes.length - 1) {
+        setActiveSceneIndex((prev) => prev + 1);
+      } else {
+        setIsPlaying(false);
+      }
     }, durationMs);
 
     return () => window.clearTimeout(timer);
@@ -166,10 +170,15 @@ export function VideoSurprise() {
                     ref={videoRef}
                     src={activeScene.videoSrc}
                     poster={activeScene.posterSrc}
+                    autoPlay={isPlaying}
                     playsInline
-                    onEnded={() =>
-                      setActiveSceneIndex((prev) => (prev + 1) % scenes.length)
-                    }
+                    onEnded={() => {
+                      if (activeSceneIndex < scenes.length - 1) {
+                        setActiveSceneIndex((prev) => prev + 1);
+                      } else {
+                        setIsPlaying(false);
+                      }
+                    }}
                     onError={() =>
                       setVideoError((prev) => ({ ...prev, [activeScene.id]: true }))
                     }
