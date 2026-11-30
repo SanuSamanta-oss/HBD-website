@@ -25,6 +25,10 @@ const caveat = Caveat({
 export const metadata: Metadata = {
   title: BIRTHDAY_CONTENT.pageTitle,
   description: BIRTHDAY_CONTENT.pageDescription,
+  icons: {
+    icon: "/images/logo-24.jpg",
+    apple: "/images/logo-24.jpg",
+  },
 };
 
 export const viewport: Viewport = {
