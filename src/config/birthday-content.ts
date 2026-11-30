@@ -226,8 +226,9 @@ export const BIRTHDAY_CONTENT: BirthdayContentConfig = {
     heading: "Happy Birthday, Priyanka! 🎈",
     subheading: "Move your cursor or tap the balloons to play with them!",
     message: "You unlocked all three surprises — wishing you the happiest year ahead!",
-    // videoSrc: "/videos/finale-animation.mp4",
     videoSrc: "/videos/finale-animation.mp4",
+    afterVideoSrc: "/videos/finale-after.mp4",
+    afterVideoLabel: "Virtual Fart For You 💨",
     // voiceSrc: "/audio/finale-voice.mp3",
   },
 };

@@ -123,6 +123,9 @@ export interface BirthdayContentConfig {
     message: string;
     /** Path relative to /public, e.g. "/videos/finale-animation.mp4" */
     videoSrc?: string;
+    /** Second video played right after the first finale video finishes */
+    afterVideoSrc?: string;
+    afterVideoLabel?: string;
     /** Optional separate voice/audio file relative to /public */
     voiceSrc?: string;
   };

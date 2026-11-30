@@ -17,11 +17,14 @@ export function FinaleCelebration({ onBackToGifts }: FinaleCelebrationProps) {
 
   const [isMuted, setIsMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [videoPart, setVideoPart] = useState<1 | 2>(1);
   const [videoFailed, setVideoFailed] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
-  const hasVideo = Boolean(finale.videoSrc) && !videoFailed;
+  const activeVideoSrc =
+    videoPart === 2 && finale.afterVideoSrc ? finale.afterVideoSrc : finale.videoSrc;
+  const hasVideo = Boolean(activeVideoSrc) && !videoFailed;
   const hasVoice = Boolean(finale.voiceSrc);
 
   useEffect(() => {
@@ -81,7 +84,20 @@ export function FinaleCelebration({ onBackToGifts }: FinaleCelebrationProps) {
     }
   };
 
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v && isPlaying) {
+      v.muted = isMuted;
+      v.volume = 1;
+      v.play().catch(() => {
+        setIsPlaying(false);
+      });
+    }
+  }, [videoPart, isMuted, isPlaying]);
+
   const handleReplay = () => {
+    setVideoPart(1);
+    setIsPlaying(true);
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
       videoRef.current.play().catch(() => {});
@@ -156,17 +172,32 @@ export function FinaleCelebration({ onBackToGifts }: FinaleCelebrationProps) {
           {finale.subheading}
         </p>
 
-        {/* Animation Stage: plays your downloaded Pinterest video+voice when configured, or cute animated birthday cake */}
-        <div className="mt-6 flex justify-center">
+        {/* Animation Stage: plays Happy Birthday video first, then Virtual Fart video */}
+        <div className="mt-6 flex flex-col items-center gap-3">
+          {videoPart === 2 && finale.afterVideoLabel && (
+            <motion.span
+              initial={{ opacity: 0, y: 6, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              className="inline-flex items-center rounded-full bg-rose-100 px-4 py-1 text-sm font-bold text-rose-700 shadow-xs"
+            >
+              {finale.afterVideoLabel}
+            </motion.span>
+          )}
           {hasVideo ? (
             <div className="overflow-hidden rounded-3xl border-4 border-pink-100 bg-[#FFF8EE] shadow-[0_14px_36px_-10px_rgba(235,120,175,0.35)]">
               <video
+                key={activeVideoSrc}
                 ref={videoRef}
-                src={finale.videoSrc}
+                src={activeVideoSrc}
                 autoPlay
-                loop
+                loop={videoPart === 2 || !finale.afterVideoSrc}
                 playsInline
                 onClick={handleTogglePlay}
+                onEnded={() => {
+                  if (videoPart === 1 && finale.afterVideoSrc) {
+                    setVideoPart(2);
+                  }
+                }}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onError={() => setVideoFailed(true)}
